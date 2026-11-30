@@ -48,7 +48,9 @@
     style.textContent = `
       .jwrate .jwoverlay[${marker}-overlay] {
         margin-left: 0 !important;
-        transform: translateX(-50%);
+        transform: translateX(-50%) !important;
+        width: auto !important;
+        height: auto !important;
       }
       .jwrate .jwoverlay[${marker}-open] {
         opacity: 1 !important;
@@ -57,6 +59,83 @@
       .jwcontrolbar[${marker}-open] {
         opacity: 1 !important;
         display: inline-block !important;
+      }
+      .jwrate .jwoverlay[${marker}-overlay] .jwcontents,
+      .jwrate .jwoverlay[${marker}-overlay] .jwmenu {
+        width: auto !important;
+        height: auto !important;
+      }
+      .jwrate .jwmenu .jwoption {
+        text-align: left !important;
+      }
+      .jwplayer [${marker}="input"] {
+        height: auto !important;
+        min-height: 0 !important;
+        line-height: 1.4 !important;
+        padding: 4px 6px 6px !important;
+        margin: 0 0 2px !important;
+        border-bottom: 1px solid rgba(255,255,255,0.12) !important;
+        text-align: left !important;
+        position: static !important;
+        overflow: visible !important;
+        background: none !important;
+        color: #eee !important;
+        white-space: normal !important;
+      }
+      .jwplayer [${marker}="input"] form {
+        display: flex !important;
+        gap: 6px !important;
+        align-items: center !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .jwplayer [${marker}="input"] input {
+        box-sizing: border-box !important;
+        width: 68px !important;
+        height: auto !important;
+        margin: 0 !important;
+        padding: 2px 4px !important;
+        border: 1px solid #888 !important;
+        border-radius: 3px !important;
+        background: #fff !important;
+        color: #111 !important;
+        font: 12px/1.4 sans-serif !important;
+        text-indent: 0 !important;
+      }
+      .jwplayer [${marker}="input"] button {
+        all: unset;
+        box-sizing: border-box !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 2px 8px !important;
+        border: 1px solid #888 !important;
+        border-radius: 3px !important;
+        background: #fff !important;
+        color: #111 !important;
+        font: 12px/1.4 sans-serif !important;
+        cursor: pointer !important;
+        white-space: nowrap !important;
+        width: auto !important;
+        height: auto !important;
+        text-indent: 0 !important;
+        margin: 0 !important;
+      }
+      .jwplayer [${marker}="input"] [role="status"] {
+        display: block !important;
+        height: auto !important;
+        margin-top: 4px !important;
+        max-width: 150px !important;
+        white-space: normal !important;
+        word-break: break-word !important;
+        font: 11px/1.4 sans-serif !important;
+        color: #ffd27d !important;
+        text-align: left !important;
+      }
+      .jwplayer [${marker}="input"] [role="status"]:empty {
+        display: none !important;
+        margin-top: 0 !important;
       }
     `;
     (document.head || document.documentElement).appendChild(style);
@@ -200,7 +279,10 @@
         status.textContent = rate > 4 ? '高倍速可能影响声音和流畅度。' : '';
         syncItem(menu);
       } catch (error) {
-        status.textContent = error.message;
+        const msg = error?.name === 'NotSupportedError' || /supported playback range/i.test(error?.message)
+          ? '浏览器原生播放器最高仅支持 16 倍速。'
+          : error.message;
+        status.textContent = msg;
       }
     }
 
