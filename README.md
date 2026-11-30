@@ -2,7 +2,8 @@
 
 ### 作用范围
 
-使用在 https://v.sjtu.edu.cn/jy-application-resourcemanage-ui/ 下的新版课程点播视频，即在 Canvas 的具体某个课程面板的「课堂视频新版」，可自定义倍速。
+- `https://v.sjtu.edu.cn/jy-application-resourcemanage-ui/` 及 `https://v.sjtu.edu.cn/jy-application-resmgr-ui/` 下的新版课程点播视频（Canvas 课程面板中的「课堂视频新版」）
+- `https://cnmooc.sjtu.cn/study/unit/*` 下的好大学在线（CNMOOC）课程视频
 
 ### 初衷
 
@@ -36,6 +37,6 @@
 
 4. 使用
 
-刷新页面后，点开一个 Canvas 课程的「课堂视频新版」点播视频，都可以自定义配置播放倍速
+刷新页面后，点开 Canvas 课程的「课堂视频新版」点播视频，或好大学在线（`cnmooc.sjtu.cn/study/unit/*`）的课程视频，在播放器倍速菜单中都可以自定义配置播放倍速
 
 ![自定义播放倍速](images/custom-speed-menu.png)
